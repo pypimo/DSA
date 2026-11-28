@@ -1,5 +1,6 @@
 # index of target in roatated array
 ## (non-duplicate) https://leetcode.com/problems/search-in-rotated-sorted-array/description/
+- O(log n) 
 - either arr[mid], arr[hi] is sorted or arr[lo] to arr[mid]
 - find target in the sorted portions and if not in leftover side
 ```cpp
@@ -20,6 +21,7 @@ int search(vector<int>& nums, int target) {
 }
 ```
 ## duplicates https://leetcode.com/problems/search-in-rotated-sorted-array-ii/description/
+- worse case: O(n) since linear time for shrinking if elements are equal
 - lo++ when arr[lo]=arr[mid]
 - to get index just check if arr[hi] is target or else arr[lo] or else arr[mid] (if first occuring index needed in actual sorted array)
 - LOGIC: 
@@ -29,9 +31,11 @@ int search(vector<int>& nums, int target) {
 - by looking at arr[mid] and arr[lo] assuming one part is sorted doesnt work since target < arr[mid] && target < arr[lo] doesnt make sense
 
 ```cpp
-  if (num[mid]==target) return true;
-  if (nums[mid]==nums[lo]) {
+  if (nums[mid]==target) return true;
+  if (nums[mid]==nums[lo] && nums[mid]==nums[hi]) {
       lo++;
+      hi--;
+      // we can shrink both sides, and if any one side is not equal to nums[mid] then we will compare target with those values
       continue;
   }
   if (nums[mid]>nums[lo]) {
